@@ -16,4 +16,4 @@
 ## Bijgewerkt 23-12-2026, tweede ronde (verzoek Redouan)
 - Blikjes (cola, colazero, fanta, redbull): de vier packshots die Redouan op 23-12 in de chat stuurde. Bij Cola Zero is "250ml" weggeretoucheerd (op zijn verzoek).
 - Carpaccio: beeld weggehaald (Redouan: "haal maar eruit", tenzij een beeld in dezelfde stijl kan; Higgsfield weigerde nog steeds). Kaart toont nu een leeg vlak met de naam.
-- Matcha en iced coffee: stilstaand beeld uit eigen video (blikje met BITE-logo vooraan), kleur gecorrigeerd.
+- Matcha en iced coffee (sinds 23-12): gemaakt met ElevenLabs (Gemini 3 Pro Image) op basis van het echte BITE-blikje uit eigen video en de stijl van de cappuccino; achtergrond lokaal gelijkgetrokken naar #EEE7DC, matcha verkleind tot dezelfde hoogte als iced coffee. Oude stilstaande videobeelden bewaard in `website/voorstel-elevenlabs/oud/`.

@@ -268,7 +268,7 @@ MENU.forEach(g=>{
   const leeg=!it.img&&g.items.some(x=>x.img);
   if(!it.img&&!leeg)b.classList.add('kort');
   if(it.deal)b.classList.add('dealkaart');
-  b.innerHTML=`${it.img?`<div class="beeld"><img src="img/menu/${it.img}.webp?v=3" alt="" loading="lazy" width="720" height="540"></div>`:leeg?`<div class="beeld"><span class="leeg">${it.n}</span></div>`:''}
+  b.innerHTML=`${it.img?`<div class="beeld"><img src="img/menu/${it.img}.webp?v=4" alt="" loading="lazy" width="720" height="540"></div>`:leeg?`<div class="beeld"><span class="leeg">${it.n}</span></div>`:''}
   <div class="tekst">${it.deal?'<span class="deal">ma–vr 11–14 uur</span><span class="dicht-nu">Vandaag niet meer te bestellen</span>':''}<h3>${it.n}</h3>${it.o?`<p class="oms">${it.o}</p>`:''}<div class="onder"><span class="prijs">${heeftVanaf(it)?'vanaf ':''}${eur(vanaf(it))}</span><span class="plus" aria-hidden="true">+</span></div></div>`;
   b.setAttribute('aria-label',`${it.n}, ${eur(vanaf(it))}, toevoegen`);
   b.onclick=()=>{if(it.deal&&!dealVandaag())return;if(!it.opt||!it.opt.length){snel(it,b)}else openProduct(it)};s.querySelector('.grid').appendChild(b)});
@@ -284,7 +284,7 @@ function openProduct(it){
  terug=document.activeElement;let aantal=1;
  const opts=(it.opt||[]).map((o,oi)=>{const ks=o.kies.map(norm);const t=o.multi?'checkbox':'radio';
   return `<fieldset><legend>${o.naam}${o.multi?' <small>(+ 0,75 per stuk)</small>':''}</legend><div class="keus">${ks.map((k,ki)=>`<label><input type="${t}" name="o${oi}" value="${ki}" ${!o.multi&&ki===0?'checked':''}> ${k.n}${!o.multi&&k.p!=null&&new Set(ks.map(x=>x.p)).size>1?` <small>${eur(k.p)}</small>`:''}${!o.multi&&it.n.startsWith('Grillworst')&&o.naam==='Soort'&&k.p?` <small>+ ${eur(k.p)}</small>`:''}</label>`).join('')}</div></fieldset>`}).join('');
- V.innerHTML=`<button class="dicht" aria-label="Sluiten">✕</button><div class="beeld">${it.img?`<img src="img/menu/${it.img}.webp?v=3" alt="${it.n}">`:''}</div>
+ V.innerHTML=`<button class="dicht" aria-label="Sluiten">✕</button><div class="beeld">${it.img?`<img src="img/menu/${it.img}.webp?v=4" alt="${it.n}">`:''}</div>
  <div class="in"><h3 id="pnaam">${it.n}</h3>${it.o?`<p style="margin:6px 0 0">${it.o}</p>`:''}${opts}
  ${it.deal?'<p class="waarschuw">Studentendeal: alleen vandaag afhalen, op maandag t/m vrijdag tussen 11:00 en 14:00. We zetten je afhaaltijd daar vanzelf op.</p>':''}
  <div class="voet"><div class="aantal"><button type="button" data-a="-1" aria-label="Eén minder">−</button><span id="aant">1</span><button type="button" data-a="1" aria-label="Eén meer">+</button></div>
@@ -332,7 +332,7 @@ function tips(){const B=document.getElementById('tip');if(!mand.length){B.hidden
  else if(!gr.some(g=>ZOET.includes(g))){titel='Nog iets zoets?';namen=['Speculoosgebak','Hazelnootcheesecake','Wafel']}
  else{B.hidden=true;return}
  const its=namen.map(vind).filter(Boolean);
- B.innerHTML=`<b>${titel}</b><div class="tip-rij">${its.map((it,i)=>`<button type="button" data-tip="${i}">${it.img?`<img src="img/menu/${it.img}.webp?v=3" alt="">`:''}<span>${it.n}</span><small>${heeftVanaf(it)?'vanaf ':''}${eur(vanaf(it))}</small><i aria-hidden="true">+</i></button>`).join('')}</div>`;
+ B.innerHTML=`<b>${titel}</b><div class="tip-rij">${its.map((it,i)=>`<button type="button" data-tip="${i}">${it.img?`<img src="img/menu/${it.img}.webp?v=4" alt="">`:''}<span>${it.n}</span><small>${heeftVanaf(it)?'vanaf ':''}${eur(vanaf(it))}</small><i aria-hidden="true">+</i></button>`).join('')}</div>`;
  B.hidden=false;B.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{const it=its[+b.dataset.tip];if(!it.opt||!it.opt.length)snel(it);else openProduct(it)})}
 function open(j){MD.classList.toggle('open',j);if(j)document.getElementById('toast').hidden=true;if(j)MD.querySelector('[data-mand-dicht]').focus()}
 document.querySelectorAll('[data-mand-open]').forEach(b=>b.onclick=()=>open(true));
