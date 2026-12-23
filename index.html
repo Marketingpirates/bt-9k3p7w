@@ -287,23 +287,27 @@ header{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .hero .cta .btn.line{background:rgba(29,24,21,.45);backdrop-filter:blur(4px)}
 @media(max-width:720px){.hero .cta{flex-direction:column;align-items:center;top:auto;bottom:13%;translate:none}.hero .cta .btn{width:min(280px,78vw)}
  .hero .it{width:calc(var(--w)*1.7)}.hero .it.l{top:28%;left:-8%}.hero .it.r{top:50%;left:52%}}
-/* 23-12: eigen video's als TikTok-kaarten */
+/* 23-12 v2: posts van TikTok en Instagram, openen pas na een tik */
 .ico{width:20px;height:20px;flex:none}
 .tts{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:60px calc(50% - 50vw) 0;padding:0 max(24px,calc(50vw - 596px)) 10px;scrollbar-width:none}
 .tts::-webkit-scrollbar{display:none}
-.tt{position:relative;flex:0 0 clamp(220px,22vw,270px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;scroll-snap-align:start;box-shadow:0 18px 40px rgba(0,0,0,.4);border:6px solid #0f0c0a}
-.tt video{width:100%;height:100%;object-fit:cover;display:block}
-.tt-play{position:absolute;inset:0;border:0;background:none;cursor:pointer}
-.tt-play:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/34px no-repeat;opacity:0;transition:opacity .2s}
-.tt.stil .tt-play:after{opacity:1}
-.tt-top{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;font:500 14px Oswald,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
-.tt-side{position:absolute;right:10px;bottom:90px;display:flex;flex-direction:column;gap:16px;font-style:normal;pointer-events:none}
-.tt-side i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.3);color:#fff;font-style:normal;font-size:18px}
-.tt-tekst{position:absolute;left:0;right:0;bottom:0;padding:40px 56px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:13px;line-height:1.35;pointer-events:none}
-.tt-tekst b{display:block;font:500 15px Oswald,sans-serif;margin-bottom:2px}
-.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-footer .soc{display:inline-flex;align-items:center;gap:8px;color:inherit;margin:2px 0}
-footer .soc .ico{width:17px;height:17px}
+.tt{position:relative;flex:0 0 clamp(200px,20vw,250px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;scroll-snap-align:start;box-shadow:0 18px 40px rgba(0,0,0,.4);border:6px solid #0f0c0a;padding:0;cursor:pointer;color:#fff;text-align:left;transition:transform .3s var(--ease)}
+.tt:hover{transform:translateY(-4px)}
+.tt img{width:100%;height:100%;object-fit:cover;display:block}
+.tt-play{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(0,0,0,.4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/32px no-repeat}
+.tt-top{position:absolute;left:12px;top:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45)}
+.tt-tekst{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:13px;line-height:1.35}
+.socials{display:flex;gap:14px;justify-content:center;margin-top:34px}
+.rond-soc{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--creme);color:var(--espresso);transition:transform .25s var(--ease)}
+.rond-soc:hover{transform:translateY(-3px)}.rond-soc .ico{width:28px;height:28px}
+footer .soc{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #6b5f55;color:var(--creme);margin:6px 6px 8px 0}
+footer .soc .ico{width:20px;height:20px}
+.sv{position:fixed;inset:0;z-index:80;background:rgba(10,8,7,.85);display:grid;place-items:center;padding:16px}
+.sv[hidden]{display:none}
+.sv-in{position:relative;width:min(400px,94vw);height:min(760px,88vh);display:flex;flex-direction:column;gap:10px}
+.sv iframe{flex:1;width:100%;border:0;border-radius:18px;background:#000}
+.sv-dicht{position:absolute;right:-6px;top:-6px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--creme);font:700 20px Oswald,sans-serif;cursor:pointer}
+.sv-link{align-self:center;color:var(--creme);font:500 15px Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:underline}
 @media(max-width:820px){.tt{flex-basis:62vw}}
 </style>
 </head>
@@ -314,7 +318,7 @@ footer .soc .ico{width:17px;height:17px}
 
 <header>
  <a class="logo" href="#"><img src="img/logo-bite-480.png" alt="Bite"></a>
- <nav><a href="menu.html">Menu</a><a href="#maken">Zo maken we het</a><a href="#vragen">Vragen</a><a href="#bezoek">Openingstijden</a></nav>
+ <nav><a href="menu.html">Menu</a><a href="#maken">Socials</a><a href="#vragen">Vragen</a><a href="#bezoek">Openingstijden</a></nav>
  <div class="acts"><a class="btn dark menu" href="menu.html">Bestel</a><a class="btn dark" href="#bezoek">📍 Route</a></div>
 </header>
 
@@ -340,7 +344,7 @@ footer .soc .ico{width:17px;height:17px}
   <a class="item" href="menu.html#msemen"><div class="blob" data-mask="c3"><img src="img/v_msmen.jpg" alt=""></div><h3>Msemen</h3><p>Naturel, kip of gehakt</p><div class="prijs"><span>vanaf</span><span>3,00</span></div></a>
   <a class="item" href="menu.html#wafels"><div class="blob" data-mask="c4"><img src="img/v_wafels.jpg" alt=""></div><h3>Wafels</h3><p>Zeven smaken, warm uit het ijzer</p><div class="prijs"><span></span><span>4,95</span></div></a>
   <a class="item" href="menu.html#warm"><div class="blob" data-mask="c5"><img src="img/v_Video_1_1.jpg" alt=""></div><h3>Koffie &amp; smoothies</h3><p>Espresso tot Pink Breeze</p><div class="prijs"><span>vanaf</span><span>2,50</span></div></a>
-  <a class="item" href="menu.html#gebak"><div class="blob" data-mask="c6"><img src="img/DSC01381.jpg" alt=""></div><h3>Zoet</h3><p>Gebak uit de vitrine</p><div class="prijs"><span></span><span>4,95</span></div></a>
+  <a class="item" href="menu.html#gebak"><div class="blob" data-mask="c6"><img src="img/DSC01381.jpg" alt=""></div><h3>Zoet</h3><p>Zelfgemaakt gebak</p><div class="prijs"><span></span><span>4,95</span></div></a>
  </div>
  <div class="carnav"><button class="round" onclick="car.scrollBy({left:-320,behavior:'smooth'})" aria-label="Vorige">‹</button><button class="round" onclick="car.scrollBy({left:320,behavior:'smooth'})" aria-label="Volgende">›</button></div>
  <p class="menu-cta"><a class="btn dark" href="menu.html">Bekijk het menu en bestel <span class="ch">›</span></a></p>
@@ -350,37 +354,54 @@ footer .soc .ico{width:17px;height:17px}
 <section class="make" id="maken"><div class="wrap">
  <h2 class="stack reveal">
   <span class="ribbon r" style="color:var(--zand)"><svg viewBox="0 0 24 24"><use href="#bean"/></svg>Kijk mee<svg class="flip" viewBox="0 0 24 24"><use href="#bean"/></svg></span>
-  <span class="fit serif r" style="color:var(--creme)">ZO MAKEN</span>
-  <span class="fit cond r">WE HET</span>
+  <span class="fit serif r" style="color:var(--creme)">BITE OP</span>
+  <span class="fit cond r">SOCIALS</span>
  </h2>
  <div class="tts" id="tts">
-  <div class="tt"><video muted loop playsinline preload="none" poster="img/v_Matcha.jpg" aria-label="Matcha met aardbei, vers opgeschonken 🍓🍵"><source src="video/matcha.mp4" type="video/mp4"></video>
-   <button class="tt-play" type="button" aria-label="Video afspelen of pauzeren"></button>
-   <div class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg><span>Bite</span></div>
-   <div class="tt-side" aria-hidden="true"><i>♥</i><i>💬</i><i>↗</i></div>
-   <div class="tt-tekst"><b>@bitealmere</b><span>Matcha met aardbei, vers opgeschonken 🍓🍵</span></div></div>
-  <div class="tt"><video muted loop playsinline preload="none" poster="img/v_Video_1_1.jpg" aria-label="Iced caramel coffee in ons blikje ☕"><source src="video/ijskoffie.mp4" type="video/mp4"></video>
-   <button class="tt-play" type="button" aria-label="Video afspelen of pauzeren"></button>
-   <div class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg><span>Bite</span></div>
-   <div class="tt-side" aria-hidden="true"><i>♥</i><i>💬</i><i>↗</i></div>
-   <div class="tt-tekst"><b>@bitealmere</b><span>Iced caramel coffee in ons blikje ☕</span></div></div>
-  <div class="tt"><video muted loop playsinline preload="none" poster="img/v_carpacio_2.jpg" aria-label="Broodje carpaccio, zo bouwen we hem"><source src="video/carpaccio.mp4" type="video/mp4"></video>
-   <button class="tt-play" type="button" aria-label="Video afspelen of pauzeren"></button>
-   <div class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg><span>Bite</span></div>
-   <div class="tt-side" aria-hidden="true"><i>♥</i><i>💬</i><i>↗</i></div>
-   <div class="tt-tekst"><b>@bitealmere</b><span>Broodje carpaccio, zo bouwen we hem</span></div></div>
-  <div class="tt"><video muted loop playsinline preload="none" poster="img/v_msmen.jpg" aria-label="Msemen vers van de plaat 🔥"><source src="video/msemen.mp4" type="video/mp4"></video>
-   <button class="tt-play" type="button" aria-label="Video afspelen of pauzeren"></button>
-   <div class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg><span>Bite</span></div>
-   <div class="tt-side" aria-hidden="true"><i>♥</i><i>💬</i><i>↗</i></div>
-   <div class="tt-tekst"><b>@bitealmere</b><span>Msemen vers van de plaat 🔥</span></div></div>
-  <div class="tt"><video muted loop playsinline preload="none" poster="img/v_wafels.jpg" aria-label="Wafel met Lotus, warm uit het ijzer"><source src="video/wafels.mp4" type="video/mp4"></video>
-   <button class="tt-play" type="button" aria-label="Video afspelen of pauzeren"></button>
-   <div class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg><span>Bite</span></div>
-   <div class="tt-side" aria-hidden="true"><i>♥</i><i>💬</i><i>↗</i></div>
-   <div class="tt-tekst"><b>@bitealmere</b><span>Wafel met Lotus, warm uit het ijzer</span></div></div>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7714691382228651286?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7714691382228651286" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Matcha + romige vanillemelk + aardbei 🍵🍓"><img src="img/social/tt7714691382228651286.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Matcha + romige vanillemelk + aardbei 🍵🍓</span></button>
+  <button class="tt" type="button" data-src="https://www.instagram.com/reel/DgcuglXIoB-/embed/" data-link="https://www.instagram.com/reel/DgcuglXIoB-/" data-pl="ig" aria-label="Video van Bite op Instagram bekijken: Van iets zoets tot rijkelijk belegd 🤤"><img src="img/social/ig-DgcuglXIoB-.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Van iets zoets tot rijkelijk belegd 🤤</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7708863034453789974?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7708863034453789974" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Van een lekker broodje tot iets zoets erbij 🥪🍰"><img src="img/social/tt7708863034453789974.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Van een lekker broodje tot iets zoets erbij 🥪🍰</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7706170113258507542?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7706170113258507542" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Even een kijkje achter de schermen 👀"><img src="img/social/tt7706170113258507542.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Even een kijkje achter de schermen 👀</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7704392759217589526?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7704392759217589526" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Got a sweet tooth? 🍓🍫"><img src="img/social/tt7704392759217589526.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Got a sweet tooth? 🍓🍫</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/embed/v2/7702434342135549216" data-link="https://www.tiktok.com/@bitealmere/photo/7702434342135549216" data-pl="tt" aria-label="Foto van Bite op TikTok bekijken: Openingstijden 🕘📍"><img src="img/social/tt7702434342135549216.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span>
+   <span class="tt-tekst">Openingstijden 🕘📍</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7698055864007134486?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7698055864007134486" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Studenten opgelet! Onze studentendeals"><img src="img/social/tt7698055864007134486.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Studenten opgelet! Onze studentendeals</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/embed/v2/7697754716574436640" data-link="https://www.tiktok.com/@bitealmere/photo/7697754716574436640" data-pl="tt" aria-label="Foto van Bite op TikTok bekijken: Wat wordt jouw favoriete BITE? 🥪"><img src="img/social/tt7697754716574436640.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span>
+   <span class="tt-tekst">Wat wordt jouw favoriete BITE? 🥪</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7697566384716385558?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7697566384716385558" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Onze eerste dag zit erop 🥹🤎"><img src="img/social/tt7697566384716385558.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Onze eerste dag zit erop 🥹🤎</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/embed/v2/7696963003966688544" data-link="https://www.tiktok.com/@bitealmere/photo/7696963003966688544" data-pl="tt" aria-label="Foto van Bite op TikTok bekijken: Matcha &amp; smoothies 🍵"><img src="img/social/tt7696963003966688544.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span>
+   <span class="tt-tekst">Matcha &amp; smoothies 🍵</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7696578227548081430?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7696578227548081430" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Het aftellen is begonnen: 16 oktober open!"><img src="img/social/tt7696578227548081430.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Het aftellen is begonnen: 16 oktober open!</span></button>
+  <button class="tt" type="button" data-src="https://www.instagram.com/reel/DeW8Z-pI3hv/embed/" data-link="https://www.instagram.com/reel/DeW8Z-pI3hv/" data-pl="ig" aria-label="Video van Bite op Instagram bekijken: Van klussen naar de eerste bites 👀"><img src="img/social/ig-DeW8Z-pI3hv.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Van klussen naar de eerste bites 👀</span></button>
+  <button class="tt" type="button" data-src="https://www.tiktok.com/player/v1/7694630223836400918?autoplay=1&amp;loop=1&amp;rel=0&amp;music_info=0&amp;description=1" data-link="https://www.tiktok.com/@bitealmere/video/7694630223836400918" data-pl="tt" aria-label="Video van Bite op TikTok bekijken: Almere Haven, wij komen eraan! 🤎"><img src="img/social/tt7694630223836400918.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></span><span class="tt-play"></span>
+   <span class="tt-tekst">Almere Haven, wij komen eraan! 🤎</span></button>
+  <button class="tt" type="button" data-src="https://www.instagram.com/p/DeRc945iC38/embed/" data-link="https://www.instagram.com/p/DeRc945iC38/" data-pl="ig" aria-label="Foto van Bite op Instagram bekijken: BITE. Into flavour"><img src="img/social/ig-DeRc945iC38.webp" alt="" loading="lazy" width="360" height="640">
+   <span class="tt-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></span>
+   <span class="tt-tekst">BITE. Into flavour</span></button>
  </div>
- <div class="socials"><a class="btn" href="https://www.tiktok.com/@bitealmere" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg> TikTok @bitealmere</a><a class="btn line" href="https://www.instagram.com/bite.almere/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg> Instagram @bite.almere</a></div>
+ <div class="socials"><a class="rond-soc" href="https://www.tiktok.com/@bitealmere" target="_blank" rel="noopener" aria-label="Bite op TikTok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></a><a class="rond-soc" href="https://www.instagram.com/bite.almere/" target="_blank" rel="noopener" aria-label="Bite op Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a></div>
 </div></section>
 
 <!-- FAQ -->
@@ -433,10 +454,12 @@ footer .soc .ico{width:17px;height:17px}
 <footer><div class="wrap">
  <div><img src="img/logo-bite-480.png" alt="Bite"><br><em>Bite into flavour</em></div>
  <div><h4>Bezoek</h4>Plein 17, 1354 LH Almere Haven<br>Ma t/m za 08:30–18:00</div>
- <div><h4>Volg ons</h4><a class="soc" href="https://www.tiktok.com/@bitealmere" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg> TikTok @bitealmere</a><br><a class="soc" href="https://www.instagram.com/bite.almere/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg> Instagram @bite.almere</a><br>KvK <span class="ph">NODIG</span> · Privacy</div>
+ <div><h4>Volg ons</h4><a class="soc" href="https://www.tiktok.com/@bitealmere" target="_blank" rel="noopener" aria-label="Bite op TikTok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg></a> <a class="soc" href="https://www.instagram.com/bite.almere/" target="_blank" rel="noopener" aria-label="Bite op Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a><br>KvK <span class="ph">NODIG</span> · Privacy</div>
 </div></footer>
 
 <div class="bar"><a class="btn dark" href="#bezoek">📍 Route</a><a class="btn" href="#">📞 Bel</a><a class="btn" href="menu.html">Bestel</a></div>
+
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Post van Bite" hidden><div class="sv-in"><button class="sv-dicht" type="button" aria-label="Sluiten">✕</button><iframe id="svf" title="Post van Bite" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><a id="svl" class="sv-link" target="_blank" rel="noopener">Open in de app ↗</a></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <!-- eigen koffieboon -->
@@ -495,13 +518,11 @@ addEventListener('scroll',mee,{passive:true});mee();
 (function(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),open=d>=1&&d<=6&&m>=510&&m<1080;
  (document.getElementById('openTxt')||{}).textContent=open?'Nu open · tot 18:00':(d===6&&m>=1080||d===0)?'Gesloten · maandag open om 08:30':'Gesloten · open om 08:30';})();
 
-/* 7. TikTok-kaarten: spelen in beeld, tik = pauze */
-(function(){const tts=[...document.querySelectorAll('.tt')];
- const zet=(t,aan)=>{const v=t.querySelector('video');if(aan&&!t.dataset.uit){v.play().then(()=>t.classList.remove('stil')).catch(()=>t.classList.add('stil'))}else{v.pause();t.classList.add('stil')}};
- tts.forEach(t=>{t.classList.add('stil');t.querySelector('.tt-play').onclick=()=>{const v=t.querySelector('video');if(v.paused){delete t.dataset.uit;zet(t,true)}else{t.dataset.uit=1;zet(t,false)}}});
- if(reduce)return;
- const vo=new IntersectionObserver(es=>es.forEach(e=>zet(e.target,e.isIntersecting)),{threshold:.6});
- tts.forEach(t=>vo.observe(t));})();
+/* 7. posts van TikTok en Instagram: de echte post opent pas na een tik (geen cookies vooraf) */
+(function(){const sv=document.getElementById('sv'),f=document.getElementById('svf'),l=document.getElementById('svl');let terug=null;
+ const dicht=()=>{sv.hidden=true;f.src='about:blank';document.body.style.overflow='';terug&&terug.focus()};
+ document.querySelectorAll('.tt').forEach(t=>t.onclick=()=>{if(t.dataset.pl==='tt'){window.open(t.dataset.link,'_blank','noopener');return}terug=t;f.src=t.dataset.src;l.href=t.dataset.link;l.textContent=t.dataset.pl==='tt'?'Open in TikTok ↗':'Open in Instagram ↗';sv.hidden=false;document.body.style.overflow='hidden';sv.querySelector('.sv-dicht').focus()});
+ sv.querySelector('.sv-dicht').onclick=dicht;sv.onclick=e=>{if(e.target===sv)dicht()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!sv.hidden)dicht()});})();
 </script>
 </body>
 </html>

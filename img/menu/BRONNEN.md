@@ -12,3 +12,8 @@
 - Fanta: Unsplash aKYu-H5pHJY (Brett Jordan), uitgesneden; de tekst "zero sugar" is weggeretoucheerd zodat het blik als gewone Fanta Orange leest.
 - Red Bull: Unsplash KZQcIuo5sFU, rechtop, uitgesneden.
 - Let op: een gratis fotolicentie dekt de foto, niet het merk op het blik.
+
+## Bijgewerkt 23-12-2026, tweede ronde (verzoek Redouan)
+- Blikjes (cola, colazero, fanta, redbull): de vier packshots die Redouan op 23-12 in de chat stuurde. Bij Cola Zero is "250ml" weggeretoucheerd (op zijn verzoek).
+- Carpaccio: beeld weggehaald (Redouan: "haal maar eruit", tenzij een beeld in dezelfde stijl kan; Higgsfield weigerde nog steeds). Kaart toont nu een leeg vlak met de naam.
+- Matcha en iced coffee: stilstaand beeld uit eigen video (blikje met BITE-logo vooraan), kleur gecorrigeerd.
