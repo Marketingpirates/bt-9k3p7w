@@ -113,6 +113,16 @@ legend{font:700 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.
 .klaar{text-align:center;padding:40px 24px}
 .klaar h3{font-size:34px;margin-bottom:10px}
 
+/* 23-12: studentendeals */
+.dicht-nu{display:none;font-size:13px;color:#8a3b2a;font-weight:700}
+.kaart.uit{opacity:.5;cursor:not-allowed}.kaart.uit:hover{transform:none;box-shadow:none}
+.kaart.uit .dicht-nu{display:block}.kaart.uit .plus{background:var(--taupe)}
+.aanbod{display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--zand);border:2px dashed var(--bruin)}
+.aanbod b{font:700 18px Oswald,sans-serif;text-transform:uppercase}
+.aanbod span{font-size:14px}
+.aanbod button{min-height:44px;border:0;border-radius:99px;background:var(--esp);color:var(--creme);font:500 15px Oswald,sans-serif;text-align:left;padding:0 16px;margin-top:4px}
+.scherm{z-index:70}
+.voet-site .soc{display:inline-flex;gap:8px;align-items:center}.voet-site .ico{width:17px;height:17px}
 @media(max-width:760px){
  html{scroll-padding-top:130px}
  .bar{height:62px}.bar .logo{width:88px}.bar nav{display:none}
@@ -152,7 +162,7 @@ legend{font:700 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.
 
 <footer class="voet-site"><div><img src="img/logo-bite-480.png" alt="Bite" width="110"><br><em>Bite into flavour</em></div>
  <div><b>Bezoek</b><br>Plein 17, 1354 LH Almere Haven<br>Ma t/m za 08:30–18:00</div>
- <div><b>Volg ons</b><br><a href="https://www.tiktok.com/@bitealmere" target="_blank" rel="noopener">TikTok @bitealmere</a></div></footer>
+ <div><b>Volg ons</b><br><a class="soc" href="https://www.tiktok.com/@bitealmere" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg> TikTok @bitealmere</a><br><a class="soc" href="https://www.instagram.com/bite.almere/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg> Instagram @bite.almere</a></div></footer>
 <div class="mobielbalk"><button class="mand-knop" data-mand-open><span>Bekijk mandje</span><span><span data-totaal>0,00</span> &nbsp;<b data-teller>0</b></span></button></div>
 
 <div class="scherm" id="scherm" role="dialog" aria-modal="true" aria-labelledby="pnaam"><div class="venster" id="venster"></div></div>
@@ -169,6 +179,7 @@ legend{font:700 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.
    <label><input type="radio" name="betaal" value="online" checked> Online betalen (iDEAL)</label>
    <label><input type="radio" name="betaal" value="zaak"> Betalen bij afhalen</label>
   </div>
+  <div class="aanbod" id="aanbod" hidden><b>Studentendeal erbij?</b><span>Je haalt af tussen 11 en 14 uur. Pak er een deal bij, met een blikje naar keuze.</span><div id="aanbodknoppen"></div></div>
   <p class="waarschuw" id="dealmelding" hidden></p>
   <button class="groot-knop" type="submit" id="plaats">Bestelling plaatsen</button>
  </form>
@@ -186,7 +197,7 @@ const MENU=[
   {n:'Grillworst',img:'grillworst',o:'Gegrilde worst met saus en sla',opt:[{naam:'Soort',kies:[{n:'Naturel',p:0},{n:'Kaas',p:0.5}]},GROOTTE(5.95,7.45)]},
   {n:'Pittige Grillworst',img:'pittig',o:'Grillworst in pittige saus',opt:[GROOTTE(6.45,7.95)]},
   {n:'Kiphotdog',img:'kiphotdog',o:'Kipworst in een zacht broodje',opt:[{naam:'Soort',kies:[{n:'Naturel',p:0},{n:'Pikant',p:0}]},GROOTTE(6.45,7.95)]},
-{n:'Carpaccio',o:'Carpaccio met kaas en saus',opt:[GROOTTE(8.45,9.95)]}]},
+{n:'Carpaccio',img:'carpaccio',o:'Carpaccio met kaas en saus',opt:[GROOTTE(8.45,9.95)]}]},
  {id:'ovenvers',naam:'Ovenvers',items:[
   {n:'Kaasbroodje',p:2.00},{n:'Saucijzenbroodje',p:2.00},{n:'Frikandelbroodje',p:2.00}]},
  {id:'msemen',naam:'Msemen',items:[
@@ -207,7 +218,7 @@ const MENU=[
  {id:'iced',naam:'Iced coffee',items:[
   {n:'Iced coffee',o:'Met siroop en melk naar keuze',opt:[{naam:'Smaak',kies:['Vanille','Caramel','Hazelnoot','Pistache'].map(n=>({n,p:6.50}))},MELK]}]},
  {id:'warm',naam:'Koffie & thee',items:[
-  {n:'Espresso',p:2.50},{n:'Americano',p:2.50},{n:'Cappuccino',p:2.95},{n:'Latte macchiato',p:2.95},{n:'Thee',p:2.50},{n:'Marokkaanse thee',p:2.95}]},
+  {n:'Espresso',img:'espresso',p:2.50},{n:'Americano',p:2.50},{n:'Cappuccino',img:'cappuccino',p:2.95},{n:'Latte macchiato',img:'lattemacchiato',p:2.95},{n:'Thee',img:'thee',p:2.50},{n:'Marokkaanse thee',img:'marokkaansethee',p:2.95}]},
  {id:'fris',naam:'Frisdrank',items:[
   {n:'Coca-Cola',img:'cola',p:2.50},{n:'Coca-Cola Zero',img:'colazero',p:2.50},{n:'Fanta',img:'fanta',p:2.50},
   {n:'Red Bull',img:'redbull',opt:[{naam:'Soort',kies:[{n:'Original',p:3.00},{n:'Zero',p:3.00}]}]}]},
@@ -231,11 +242,13 @@ MENU.forEach(g=>{
  s.innerHTML=`<h2>${g.naam}</h2>${g.noot?`<p class="noot">${g.noot}</p>`:''}<div class="grid"></div>`;
  g.items.forEach(it=>{
   const b=document.createElement('button');b.className='kaart';b.type='button';b.dataset.id=it.id;
-  if(!it.img)b.classList.add('kort');
-  b.innerHTML=`${it.img?`<div class="beeld"><img src="img/menu/${it.img}.webp" alt="" loading="lazy" width="720" height="540"></div>`:''}
-  <div class="tekst">${it.deal?'<span class="deal">11–14 uur</span>':''}<h3>${it.n}</h3>${it.o?`<p class="oms">${it.o}</p>`:''}<div class="onder"><span class="prijs">${heeftVanaf(it)?'vanaf ':''}${eur(vanaf(it))}</span><span class="plus" aria-hidden="true">+</span></div></div>`;
+  const leeg=!it.img&&g.items.some(x=>x.img);
+  if(!it.img&&!leeg)b.classList.add('kort');
+  if(it.deal)b.classList.add('dealkaart');
+  b.innerHTML=`${it.img?`<div class="beeld"><img src="img/menu/${it.img}.webp" alt="" loading="lazy" width="720" height="540"></div>`:leeg?`<div class="beeld"><span class="leeg">${it.n}</span></div>`:''}
+  <div class="tekst">${it.deal?'<span class="deal">ma–vr 11–14 uur</span><span class="dicht-nu">Vandaag niet meer te bestellen</span>':''}<h3>${it.n}</h3>${it.o?`<p class="oms">${it.o}</p>`:''}<div class="onder"><span class="prijs">${heeftVanaf(it)?'vanaf ':''}${eur(vanaf(it))}</span><span class="plus" aria-hidden="true">+</span></div></div>`;
   b.setAttribute('aria-label',`${it.n}, ${eur(vanaf(it))}, toevoegen`);
-  b.onclick=()=>openProduct(it);s.querySelector('.grid').appendChild(b)});
+  b.onclick=()=>{if(it.deal&&!dealVandaag())return;openProduct(it)};s.querySelector('.grid').appendChild(b)});
  M.appendChild(s)});
 const links=[...C.querySelectorAll('a')];
 if(location.hash){const doel=document.querySelector(location.hash);if(doel)requestAnimationFrame(()=>scrollTo({top:doel.getBoundingClientRect().top+scrollY-(innerWidth<760?130:140),behavior:'instant'}))}
@@ -250,7 +263,7 @@ function openProduct(it){
   return `<fieldset><legend>${o.naam}${o.multi?' <small>(+ 0,75 per stuk)</small>':''}</legend><div class="keus">${ks.map((k,ki)=>`<label><input type="${t}" name="o${oi}" value="${ki}" ${!o.multi&&ki===0?'checked':''}> ${k.n}${!o.multi&&k.p!=null&&new Set(ks.map(x=>x.p)).size>1?` <small>${eur(k.p)}</small>`:''}${!o.multi&&it.n.startsWith('Grillworst')&&o.naam==='Soort'&&k.p?` <small>+ ${eur(k.p)}</small>`:''}</label>`).join('')}</div></fieldset>`}).join('');
  V.innerHTML=`<button class="dicht" aria-label="Sluiten">✕</button><div class="beeld">${it.img?`<img src="img/menu/${it.img}.webp" alt="${it.n}">`:''}</div>
  <div class="in"><h3 id="pnaam">${it.n}</h3>${it.o?`<p style="margin:6px 0 0">${it.o}</p>`:''}${opts}
- ${it.deal?'<p class="waarschuw">Studentendeal: alleen bij afhalen op maandag t/m vrijdag tussen 11:00 en 14:00.</p>':''}
+ ${it.deal?'<p class="waarschuw">Studentendeal: alleen vandaag afhalen, op maandag t/m vrijdag tussen 11:00 en 14:00. We zetten je afhaaltijd daar vanzelf op.</p>':''}
  <div class="voet"><div class="aantal"><button type="button" data-a="-1" aria-label="Eén minder">−</button><span id="aant">1</span><button type="button" data-a="1" aria-label="Eén meer">+</button></div>
  <button class="groot-knop" id="toevoeg">Toevoegen · <span id="pp"></span></button></div></div>`;
  if(!it.img)V.querySelector('.beeld').style.display='none';
@@ -258,7 +271,7 @@ function openProduct(it){
  V.querySelectorAll('input').forEach(i=>i.onchange=reken);
  V.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{aantal=Math.max(1,aantal+ +b.dataset.a);V.querySelector('#aant').textContent=aantal;reken()});
  V.querySelector('.dicht').onclick=sluit;
- V.querySelector('#toevoeg').onclick=()=>{const r=reken();voegToe(it,r,aantal);sluit();open(true)};
+ V.querySelector('#toevoeg').onclick=()=>{const r=reken();voegToe(it,r,aantal);if(it.deal&&!dealTijd())kiesDealTijd();sluit();open(true);controleer()};
  reken();S.classList.add('open');V.querySelector('.dicht').focus()}
 function keuze(it){let basis=it.p||0,extra=0;const delen=[];
  (it.opt||[]).forEach((o,oi)=>{const ks=o.kies.map(norm);const optel=o.multi||(it.n.startsWith('Grillworst')&&o.naam==='Soort');
@@ -297,10 +310,21 @@ const T=document.getElementById('tijd');
    opties.push(`<option value="${t.toISOString()}">${label}</option>`)}}
  T.innerHTML=opties.join('')})();
 T.onchange=controleer;
-function dealTijd(){const t=new Date(T.value),wd=t.getDay(),m=t.getHours()*60+t.getMinutes();return wd>=1&&wd<=5&&m>=660&&m<=840}
-function controleer(){const p=document.getElementById('dealmelding'),k=document.getElementById('plaats');
+const vandaag=d=>{const n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate()};
+function inVenster(t){const wd=t.getDay(),m=t.getHours()*60+t.getMinutes();return wd>=1&&wd<=5&&m>=660&&m<=840}
+/* deal alleen vandaag afhalen, tussen 11:00 en 14:00 op werkdagen */
+function dealTijd(){if(!T.value)return false;const t=new Date(T.value);return vandaag(t)&&inVenster(t)}
+/* kan er vandaag nog een deal besteld worden? (laatste afhaaltijd 14:00, 20 minuten voorbereiding) */
+function dealVandaag(){return [...T.options].some(o=>{const t=new Date(o.value);return vandaag(t)&&inVenster(t)})}
+function kiesDealTijd(){const o=[...T.options].find(o=>{const t=new Date(o.value);return vandaag(t)&&inVenster(t)});if(o)T.value=o.value}
+const DEALS=MENU.find(g=>g.id==='deals').items;
+function aanbod(){const A=document.getElementById('aanbod');const toon=mand.length>0&&!mand.some(x=>x.deal)&&dealTijd();A.hidden=!toon;if(!toon)return;
+ const K=document.getElementById('aanbodknoppen');K.innerHTML=DEALS.slice(0,3).map((d,i)=>`<button type="button" data-deal="${i}">+ ${d.n} · ${eur(d.p)}</button>`).join('');
+ K.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>openProduct(DEALS[+b.dataset.deal]))}
+function dealKaarten(){const kan=dealVandaag();document.querySelectorAll('.dealkaart').forEach(b=>{b.classList.toggle('uit',!kan);b.setAttribute('aria-disabled',!kan)})}
+function controleer(){aanbod();const p=document.getElementById('dealmelding'),k=document.getElementById('plaats');
  const fout=mand.some(x=>x.deal)&&!dealTijd();p.hidden=!fout;
- p.textContent=fout?'Studentendeals kun je alleen afhalen op maandag t/m vrijdag tussen 11:00 en 14:00. Kies een andere tijd of haal de deal uit je mandje.':'';
+ p.textContent=fout?'Studentendeals haal je vandaag af, op maandag t/m vrijdag tussen 11:00 en 14:00. Kies een tijd tussen 11:00 en 14:00 of haal de deal uit je mandje.':'';
  k.disabled=!mand.length||fout}
 document.getElementById('bestel').onsubmit=e=>{e.preventDefault();
  const n=document.getElementById('naam'),t=document.getElementById('tel');
@@ -309,6 +333,7 @@ document.getElementById('bestel').onsubmit=e=>{e.preventDefault();
  const tijd=T.options[T.selectedIndex].text;
  L.innerHTML=`<div class="klaar"><h3>Bedankt, ${n.value.trim().split(' ')[0]}!</h3><p>Je bestelling van ${eur(totaal())} ligt <b>${tijd.toLowerCase()}</b> klaar op het Plein 17.</p><p style="font-size:14px;color:#6b5848">In deze schets wordt niets verstuurd of betaald.</p></div>`;
  mand=[];localStorage.removeItem('bite-mand');document.querySelectorAll('[data-teller]').forEach(e=>e.textContent=0);document.querySelectorAll('[data-totaal]').forEach(e=>e.textContent=eur(0));document.getElementById('plaats').disabled=true};
+dealKaarten();setInterval(dealKaarten,60000);
 teken();
 </script>
 </body>
