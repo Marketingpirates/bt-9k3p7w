@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu · Bite Almere Haven</title>
+<meta name="description" content="Bekijk het menu van Bite op het Plein in Almere Haven: verse broodjes, msemen, wafels, gebak, matcha en koffie. Bestel online en haal af.">
+<meta name="claude:search" content="Menupagina voor een lunch- en koffiezaak met online bestellen en afhalen: productkaarten met foto, opties als klein of groot, melkkeuze en extra topping, een winkelmandje, een afhaaltijd en studentendeals op werkdagen tussen 11 en 14 uur.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#FAF7F2;--zand:#EFE6DC;--taupe:#B6A18C;--bruin:#795840;--esp:#29221E;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{margin:0;background:var(--creme);color:var(--esp);font:17px/1.5 Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;line-height:1;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* kop */
+header{position:sticky;top:0;z-index:30;background:var(--bruin);color:var(--creme)}
+.bar{max-width:1240px;margin:0 auto;height:72px;display:flex;align-items:center;gap:20px;padding:0 20px}
+.bar .logo{width:110px}
+.bar nav{display:flex;gap:22px;margin-left:auto}
+.bar nav a{font:500 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--creme);text-decoration:none}
+.bar nav a[aria-current]{border-bottom:2px solid var(--taupe)}
+.mand-knop{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--creme);color:var(--esp);font:700 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.mand-knop b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:99px;background:var(--bruin);color:var(--creme);font-size:14px}
+
+/* categorieën */
+.cats{position:sticky;top:72px;z-index:20;background:var(--creme);border-bottom:1px solid var(--zand)}
+.cats .rij{position:relative;max-width:1240px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:12px 20px;scrollbar-width:none}
+.cats .rij::-webkit-scrollbar{display:none}
+.cats a{flex:none;font:500 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--esp);text-decoration:none;padding:10px 16px;border-radius:99px;background:var(--zand)}
+.cats a.aan{background:var(--esp);color:var(--creme)}
+
+main{max-width:1240px;margin:0 auto;padding:36px 20px 60px}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.kop h1{font-size:clamp(48px,8vw,96px)}
+.kop p{margin:0;max-width:44ch;color:#5b4a3d}
+.afhaal{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border-radius:14px;background:var(--zand);font-size:15px}
+
+section.groep{padding-top:28px}
+section.groep h2{font-size:clamp(30px,4vw,42px);display:flex;align-items:center;gap:14px;margin-bottom:6px}
+section.groep h2:after{content:"";flex:1;height:3px;background:var(--taupe);opacity:.6}
+.groep .noot{margin:0 0 16px;color:#6b5848;font-style:italic;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+.kaart{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--zand);text-align:left;padding:0;transition:transform .25s var(--ease),box-shadow .25s}
+.kaart:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(41,34,30,.12)}
+.kaart .beeld{aspect-ratio:4/3;background:var(--zand);position:relative}
+.kaart .beeld img{width:100%;height:100%;object-fit:cover}
+.kaart .leeg{position:absolute;inset:0;display:grid;place-items:center;font:700 22px Oswald,sans-serif;text-transform:uppercase;color:var(--taupe);padding:12px;text-align:center}
+.kaart .tekst{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.kaart h3{font-size:21px;font-weight:500;letter-spacing:.01em}
+.kaart .oms{font-size:14px;color:#6b5848;margin:0}
+.kaart .onder{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.kaart .prijs{font:700 18px Oswald,sans-serif}
+.kaart .plus{display:grid;place-items:center;width:40px;height:40px;border-radius:99px;background:var(--esp);color:var(--creme);font:700 24px/1 Oswald,sans-serif}
+.kaart.kort{min-height:0}.kaart.kort .tekst{padding:16px}
+.deal{align-self:flex-start;font:500 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--esp);color:var(--creme);padding:4px 10px;border-radius:99px;margin-bottom:4px}
+.label{position:absolute;left:10px;top:10px;font:500 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--esp);color:var(--creme);padding:5px 10px;border-radius:99px}
+
+/* venster product */
+.scherm{position:fixed;inset:0;z-index:50;background:rgba(29,24,21,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.scherm.open{display:flex}
+.venster{background:var(--creme);border-radius:22px;width:min(560px,100%);max-height:92vh;overflow:auto;position:relative}
+.venster .beeld{aspect-ratio:16/9;background:var(--zand)}
+.venster .beeld img{width:100%;height:100%;object-fit:cover}
+.venster .in{padding:20px 22px 22px}
+.venster h3{font-size:30px}
+.dicht{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:99px;background:var(--creme);font:700 22px Oswald,sans-serif;z-index:2}
+fieldset{border:0;margin:18px 0 0;padding:0}
+legend{font:700 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.keus{display:flex;flex-wrap:wrap;gap:8px}
+.keus label{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--zand);cursor:pointer;font-size:15px}
+.keus input{accent-color:var(--bruin)}
+.keus label:has(input:checked){border-color:var(--bruin)}
+.keus small{color:#6b5848}
+.aantal{display:flex;align-items:center;gap:6px}
+.aantal button{width:44px;height:44px;border-radius:99px;border:2px solid var(--zand);background:#fff;font:700 20px Oswald,sans-serif}
+.aantal span{min-width:28px;text-align:center;font:700 18px Oswald,sans-serif}
+.voet{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:22px}
+.groot-knop{flex:1;min-height:54px;border:0;border-radius:99px;background:var(--esp);color:var(--creme);font:700 18px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.groot-knop:disabled{opacity:.45;cursor:not-allowed}
+.waarschuw{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#f3e3d3;font-size:14px}
+
+/* winkelmandje */
+.mand{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(440px,100%);background:var(--creme);box-shadow:-20px 0 40px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .35s var(--ease);display:flex;flex-direction:column;overflow:auto}
+.mand.open{transform:none}
+.mand .mk{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--zand)}
+.mand .mk h2{font-size:28px}
+.mand .lijst{flex:1 0 auto;padding:10px 20px}
+.mand .mk{position:sticky;top:0;background:var(--creme);z-index:1}
+.regel{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--zand)}
+.regel b{font:500 18px Oswald,sans-serif}
+.regel .opt{font-size:13px;color:#6b5848;grid-column:1}
+.regel .rp{font:700 17px Oswald,sans-serif;text-align:right}
+.regel .aantal{grid-column:1/-1}
+.regel .aantal button{width:36px;height:36px;font-size:17px}
+.regel .weg{margin-left:auto;border:0;background:none;text-decoration:underline;font-size:13px;color:#6b5848}
+.leeg-mand{padding:40px 0;text-align:center;color:#6b5848}
+.mand form{padding:16px 20px 20px;border-top:1px solid var(--zand);display:grid;gap:12px}
+.mand label.veld{display:grid;gap:4px;font:500 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.mand input[type=text],.mand input[type=tel],.mand select{font:16px Georgia,serif;padding:12px 14px;border-radius:12px;border:2px solid var(--zand);background:#fff}
+.totaal{display:flex;justify-content:space-between;font:700 22px Oswald,sans-serif}
+.betaal{display:flex;gap:8px;flex-wrap:wrap}
+.betaal label{flex:1;display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;border:2px solid var(--zand);background:#fff;font-size:14px}
+.betaal label:has(input:checked){border-color:var(--bruin)}
+
+.mobielbalk{display:none}
+.voet-site{background:var(--esp);color:var(--creme);display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;padding:40px 20px 110px;font-size:15px}.voet-site a{color:var(--creme)}
+.klaar{text-align:center;padding:40px 24px}
+.klaar h3{font-size:34px;margin-bottom:10px}
+
+@media(max-width:760px){
+ html{scroll-padding-top:130px}
+ .bar{height:62px}.bar .logo{width:88px}.bar nav{display:none}
+ .bar .mand-knop{margin-left:auto;padding:0 14px}
+ .cats{top:62px}
+ main{padding:24px 16px 120px}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .kaart h3{font-size:17px}.kaart .oms{display:none}.kaart.kort .oms{display:block;font-size:13px}.kaart .tekst{padding:10px 12px 12px}
+ .kaart .plus{width:34px;height:34px;font-size:20px}
+ .scherm{align-items:end;padding:0}
+ .venster{border-radius:22px 22px 0 0;max-height:94vh}
+ .mobielbalk{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:25}
+ .mobielbalk .mand-knop{flex:1;justify-content:space-between;min-height:56px;background:var(--esp);color:var(--creme);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+ .mobielbalk .mand-knop b{background:var(--creme);color:var(--esp)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a href="index.html"><img class="logo" src="img/logo-bite-480.png" alt="Bite, naar het begin"></a>
+  <nav aria-label="Hoofdmenu"><a href="index.html">Home</a><a href="#top" aria-current="page">Menu</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Plein+17%2C+1354+LH+Almere+Haven" target="_blank" rel="noopener">Route</a></nav>
+  <button class="mand-knop" data-mand-open aria-label="Winkelmandje openen">Mandje <b data-teller>0</b></button>
+ </div>
+</header>
+
+<div class="cats"><div class="rij" id="cats"></div></div>
+
+<main id="top">
+ <div class="kop">
+  <div><h1>Menu</h1><p>Bestel online en haal het warm af op het Plein 17 in Almere Haven.</p></div>
+  <div class="afhaal">🕒 Afhalen ma t/m za, 08:30–18:00</div>
+ </div>
+ <div id="menu"></div>
+</main>
+
+<footer class="voet-site"><div><img src="img/logo-bite-480.png" alt="Bite" width="110"><br><em>Bite into flavour</em></div>
+ <div><b>Bezoek</b><br>Plein 17, 1354 LH Almere Haven<br>Ma t/m za 08:30–18:00</div>
+ <div><b>Volg ons</b><br><a href="https://www.tiktok.com/@bitealmere" target="_blank" rel="noopener">TikTok @bitealmere</a></div></footer>
+<div class="mobielbalk"><button class="mand-knop" data-mand-open><span>Bekijk mandje</span><span><span data-totaal>0,00</span> &nbsp;<b data-teller>0</b></span></button></div>
+
+<div class="scherm" id="scherm" role="dialog" aria-modal="true" aria-labelledby="pnaam"><div class="venster" id="venster"></div></div>
+
+<aside class="mand" id="mand" aria-label="Winkelmandje">
+ <div class="mk"><h2>Je mandje</h2><button class="dicht" style="position:static" data-mand-dicht aria-label="Mandje sluiten">✕</button></div>
+ <div class="lijst" id="lijst"></div>
+ <form id="bestel" novalidate>
+  <div class="totaal"><span>Totaal</span><span data-totaal>0,00</span></div>
+  <label class="veld">Afhaaltijd<select id="tijd" required></select></label>
+  <label class="veld">Naam<input type="text" id="naam" autocomplete="name" required></label>
+  <label class="veld">Telefoon<input type="tel" id="tel" autocomplete="tel" inputmode="tel" required></label>
+  <div class="betaal" role="radiogroup" aria-label="Betalen">
+   <label><input type="radio" name="betaal" value="online" checked> Online betalen (iDEAL)</label>
+   <label><input type="radio" name="betaal" value="zaak"> Betalen bij afhalen</label>
+  </div>
+  <p class="waarschuw" id="dealmelding" hidden></p>
+  <button class="groot-knop" type="submit" id="plaats">Bestelling plaatsen</button>
+ </form>
+</aside>
+
+<script>
+/* Menu van het bord in de zaak (video's 22-12-2026). Prijzen in euro's. */
+const MELK={naam:'Melk',kies:['Koemelk','Sojamelk','Amandelmelk','Kokosmelk']};
+const GROOTTE=(k,g)=>({naam:'Formaat',kies:[{n:'Klein',p:k},{n:'Groot',p:g}]});
+const MENU=[
+ {id:'broodjes',naam:'Broodjes',items:[
+  {n:'Gezond',img:'gezond',o:'Vleeswaren, ei, komkommer, tomaat en sla',opt:[GROOTTE(5.95,7.45)]},
+  {n:'Tuna Melt',img:'tuna',o:'Tonijn met ui',opt:[GROOTTE(6.95,8.45)]},
+  {n:'Filet américain',img:'americain',o:'Américain met ei en ui',opt:[GROOTTE(5.95,7.45)]},
+  {n:'Grillworst',img:'grillworst',o:'Gegrilde worst met saus en sla',opt:[{naam:'Soort',kies:[{n:'Naturel',p:0},{n:'Kaas',p:0.5}]},GROOTTE(5.95,7.45)]},
+  {n:'Pittige Grillworst',img:'pittig',o:'Grillworst in pittige saus',opt:[GROOTTE(6.45,7.95)]},
+  {n:'Kiphotdog',img:'kiphotdog',o:'Kipworst in een zacht broodje',opt:[{naam:'Soort',kies:[{n:'Naturel',p:0},{n:'Pikant',p:0}]},GROOTTE(6.45,7.95)]},
+{n:'Carpaccio',o:'Carpaccio met kaas en saus',opt:[GROOTTE(8.45,9.95)]}]},
+ {id:'ovenvers',naam:'Ovenvers',items:[
+  {n:'Kaasbroodje',p:2.00},{n:'Saucijzenbroodje',p:2.00},{n:'Frikandelbroodje',p:2.00}]},
+ {id:'msemen',naam:'Msemen',items:[
+  {n:'Msemen',o:'Vers van de plaat',opt:[{naam:'Vulling',kies:[{n:'Naturel',p:3.00},{n:'Kip',p:3.75},{n:'Gehakt',p:3.75}]}]}]},
+ {id:'wraps',naam:'Wrap & briwat',items:[
+  {n:'Bite Wrap',o:'Kipfilet, sla, tomaat en saus',p:4.50},
+  {n:'Briwat',o:'Krokant gevuld deeghapje',opt:[{naam:'Vulling',kies:[{n:'Kip',p:4.00},{n:'Vis',p:4.50}]}]}]},
+ {id:'wafels',naam:'Wafels',items:[
+  {n:'Wafel',o:'Kies je smaak',opt:[{naam:'Smaak',kies:['Melkchocolade','Witte chocolade','Pistachesaus','Lotus-saus','Aardbei','Oreo','Lotus-koekjes'].map(n=>({n,p:4.95}))},{naam:'Extra topping',multi:true,kies:['Melkchocolade','Witte chocolade','Pistachesaus','Lotus-saus','Aardbei','Oreo','Lotus-koekjes'].map(n=>({n,p:0.75}))}]}]},
+ {id:'gebak',naam:'Gebak',noot:'Taarten en gebak ook op bestelling.',items:[
+  {n:'Speculoosgebak',img:'speculoos',p:4.95},{n:'Hazelnootcheesecake',img:'hazelnoot',p:4.95},{n:'Raffaello-cakejes',img:'raffaello',p:4.95}]},
+ {id:'dubai',naam:'Dubai bowl',items:[
+  {n:'Dubai bowl',o:'Verse aardbeien met pistachesaus en kunefe',opt:[{naam:'Chocoladesaus',kies:[{n:'Melk',p:7.00},{n:'Puur',p:7.00},{n:'Wit',p:7.00}]}]}]},
+ {id:'smoothies',naam:'Smoothies',items:[
+  {n:'Pink Breeze',img:'pinkbreeze',o:'Aardbei, banaan, kokos',p:6.50},{n:'Exotic Breeze',img:'exotic',o:'Aardbei, watermeloen, mango',p:6.50},{n:'Tropical Mango',img:'mango',o:'Mango, ananas, passievrucht',p:6.50}]},
+ {id:'matcha',naam:'Matcha',items:[
+  {n:'Matcha',o:'Aardbei of mango, met melk naar keuze',opt:[{naam:'Smaak',kies:[{n:'Aardbei',p:7.00},{n:'Mango',p:7.00}]},MELK]}]},
+ {id:'iced',naam:'Iced coffee',items:[
+  {n:'Iced coffee',o:'Met siroop en melk naar keuze',opt:[{naam:'Smaak',kies:['Vanille','Caramel','Hazelnoot','Pistache'].map(n=>({n,p:6.50}))},MELK]}]},
+ {id:'warm',naam:'Koffie & thee',items:[
+  {n:'Espresso',p:2.50},{n:'Americano',p:2.50},{n:'Cappuccino',p:2.95},{n:'Latte macchiato',p:2.95},{n:'Thee',p:2.50},{n:'Marokkaanse thee',p:2.95}]},
+ {id:'fris',naam:'Frisdrank',items:[
+  {n:'Coca-Cola',img:'cola',p:2.50},{n:'Coca-Cola Zero',img:'colazero',p:2.50},{n:'Fanta',img:'fanta',p:2.50},
+  {n:'Red Bull',img:'redbull',opt:[{naam:'Soort',kies:[{n:'Original',p:3.00},{n:'Zero',p:3.00}]}]}]},
+ {id:'deals',naam:'Studentendeals',noot:'Maandag t/m vrijdag 11:00–14:00. Blikje frisdrank naar keuze, behalve Red Bull.',items:[
+  {n:'Bite Wrap + frisdrank',deal:true,p:5.00},{n:'Msemen wrap + frisdrank',deal:true,p:5.00},
+  {n:'Saucijzenbroodje + frisdrank',deal:true,p:3.50},{n:'Frikandelbroodje + frisdrank',deal:true,p:3.50},{n:'Kaasbroodje + frisdrank',deal:true,p:3.50}]}
+];
+const DEALFRIS={naam:'Frisdrank',kies:['Coca-Cola','Coca-Cola Zero','Fanta']};
+MENU.forEach(g=>g.items.forEach((it,i)=>{it.id=g.id+'-'+i;if(it.deal)it.opt=[DEALFRIS]}));
+
+const eur=v=>v.toFixed(2).replace('.',',');
+const norm=k=>typeof k==='string'?{n:k,p:null}:k;
+function vanaf(it){if(it.p!=null)return it.p;let m=0;(it.opt||[]).forEach(o=>{if(o.multi)return;const ps=o.kies.map(norm).map(k=>k.p).filter(p=>p!=null);if(ps.length)m=Math.max(m,Math.min(...ps))});return m}
+function heeftVanaf(it){return (it.opt||[]).some(o=>!o.multi&&new Set(o.kies.map(norm).map(k=>k.p).filter(p=>p!=null)).size>1)}
+
+/* menu tekenen */
+const M=document.getElementById('menu'),C=document.getElementById('cats');
+MENU.forEach(g=>{
+ C.insertAdjacentHTML('beforeend',`<a href="#${g.id}">${g.naam}</a>`);
+ const s=document.createElement('section');s.className='groep';s.id=g.id;
+ s.innerHTML=`<h2>${g.naam}</h2>${g.noot?`<p class="noot">${g.noot}</p>`:''}<div class="grid"></div>`;
+ g.items.forEach(it=>{
+  const b=document.createElement('button');b.className='kaart';b.type='button';b.dataset.id=it.id;
+  if(!it.img)b.classList.add('kort');
+  b.innerHTML=`${it.img?`<div class="beeld"><img src="img/menu/${it.img}.webp" alt="" loading="lazy" width="720" height="540"></div>`:''}
+  <div class="tekst">${it.deal?'<span class="deal">11–14 uur</span>':''}<h3>${it.n}</h3>${it.o?`<p class="oms">${it.o}</p>`:''}<div class="onder"><span class="prijs">${heeftVanaf(it)?'vanaf ':''}${eur(vanaf(it))}</span><span class="plus" aria-hidden="true">+</span></div></div>`;
+  b.setAttribute('aria-label',`${it.n}, ${eur(vanaf(it))}, toevoegen`);
+  b.onclick=()=>openProduct(it);s.querySelector('.grid').appendChild(b)});
+ M.appendChild(s)});
+const links=[...C.querySelectorAll('a')];
+if(location.hash){const doel=document.querySelector(location.hash);if(doel)requestAnimationFrame(()=>scrollTo({top:doel.getBoundingClientRect().top+scrollY-(innerWidth<760?130:140),behavior:'instant'}))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('aan',a.getAttribute('href')==='#'+e.target.id));const a=C.querySelector('.aan');a&&C.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.groep').forEach(s=>io.observe(s));
+
+/* productvenster */
+const S=document.getElementById('scherm'),V=document.getElementById('venster');let terug=null;
+function openProduct(it){
+ terug=document.activeElement;let aantal=1;
+ const opts=(it.opt||[]).map((o,oi)=>{const ks=o.kies.map(norm);const t=o.multi?'checkbox':'radio';
+  return `<fieldset><legend>${o.naam}${o.multi?' <small>(+ 0,75 per stuk)</small>':''}</legend><div class="keus">${ks.map((k,ki)=>`<label><input type="${t}" name="o${oi}" value="${ki}" ${!o.multi&&ki===0?'checked':''}> ${k.n}${!o.multi&&k.p!=null&&new Set(ks.map(x=>x.p)).size>1?` <small>${eur(k.p)}</small>`:''}${!o.multi&&it.n.startsWith('Grillworst')&&o.naam==='Soort'&&k.p?` <small>+ ${eur(k.p)}</small>`:''}</label>`).join('')}</div></fieldset>`}).join('');
+ V.innerHTML=`<button class="dicht" aria-label="Sluiten">✕</button><div class="beeld">${it.img?`<img src="img/menu/${it.img}.webp" alt="${it.n}">`:''}</div>
+ <div class="in"><h3 id="pnaam">${it.n}</h3>${it.o?`<p style="margin:6px 0 0">${it.o}</p>`:''}${opts}
+ ${it.deal?'<p class="waarschuw">Studentendeal: alleen bij afhalen op maandag t/m vrijdag tussen 11:00 en 14:00.</p>':''}
+ <div class="voet"><div class="aantal"><button type="button" data-a="-1" aria-label="Eén minder">−</button><span id="aant">1</span><button type="button" data-a="1" aria-label="Eén meer">+</button></div>
+ <button class="groot-knop" id="toevoeg">Toevoegen · <span id="pp"></span></button></div></div>`;
+ if(!it.img)V.querySelector('.beeld').style.display='none';
+ const reken=()=>{const r=keuze(it);V.querySelector('#pp').textContent=eur(r.prijs*aantal);return r};
+ V.querySelectorAll('input').forEach(i=>i.onchange=reken);
+ V.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{aantal=Math.max(1,aantal+ +b.dataset.a);V.querySelector('#aant').textContent=aantal;reken()});
+ V.querySelector('.dicht').onclick=sluit;
+ V.querySelector('#toevoeg').onclick=()=>{const r=reken();voegToe(it,r,aantal);sluit();open(true)};
+ reken();S.classList.add('open');V.querySelector('.dicht').focus()}
+function keuze(it){let basis=it.p||0,extra=0;const delen=[];
+ (it.opt||[]).forEach((o,oi)=>{const ks=o.kies.map(norm);const optel=o.multi||(it.n.startsWith('Grillworst')&&o.naam==='Soort');
+  V.querySelectorAll(`input[name=o${oi}]:checked`).forEach(i=>{const k=ks[+i.value];delen.push(o.multi?'+ '+k.n:k.n);
+   if(k.p!=null){if(optel)extra+=k.p;else basis=k.p}})});
+ return{prijs:Math.round((basis+extra)*100)/100,opties:delen.join(', ')}}
+function sluit(){S.classList.remove('open');terug&&terug.focus()}
+S.onclick=e=>{if(e.target===S)sluit()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){sluit();open(false)}});
+
+/* mandje */
+let mand=JSON.parse(localStorage.getItem('bite-mand')||'[]');
+function bewaar(){localStorage.setItem('bite-mand',JSON.stringify(mand));teken()}
+function voegToe(it,r,a){const sleutel=it.id+'|'+r.opties;const b=mand.find(x=>x.k===sleutel);
+ if(b)b.a+=a;else mand.push({k:sleutel,n:it.n,o:r.opties,p:r.prijs,a,deal:!!it.deal});bewaar()}
+const L=document.getElementById('lijst'),MD=document.getElementById('mand');
+function totaal(){return mand.reduce((s,x)=>s+x.p*x.a,0)}
+function teken(){
+ document.querySelectorAll('[data-teller]').forEach(e=>e.textContent=mand.reduce((s,x)=>s+x.a,0));
+ document.querySelectorAll('[data-totaal]').forEach(e=>e.textContent=eur(totaal()));
+ L.innerHTML=mand.length?mand.map((x,i)=>`<div class="regel"><b>${x.n}</b><span class="rp">${eur(x.p*x.a)}</span>${x.o?`<span class="opt">${x.o}</span>`:''}
+  <div class="aantal"><button type="button" data-r="${i}" data-a="-1" aria-label="Eén minder">−</button><span>${x.a}</span><button type="button" data-r="${i}" data-a="1" aria-label="Eén meer">+</button><button type="button" class="weg" data-weg="${i}">Verwijderen</button></div></div>`).join(''):'<p class="leeg-mand">Je mandje is nog leeg.</p>';
+ L.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=mand[+b.dataset.r];x.a+= +b.dataset.a;if(x.a<1)mand.splice(+b.dataset.r,1);bewaar()});
+ L.querySelectorAll('[data-weg]').forEach(b=>b.onclick=()=>{mand.splice(+b.dataset.weg,1);bewaar()});
+ controleer()}
+function open(j){MD.classList.toggle('open',j);if(j)MD.querySelector('[data-mand-dicht]').focus()}
+document.querySelectorAll('[data-mand-open]').forEach(b=>b.onclick=()=>open(true));
+MD.querySelector('[data-mand-dicht]').onclick=()=>open(false);
+
+/* afhaaltijden: ma t/m za 08:30-18:00, elk kwartier, vanaf 20 min na nu */
+const T=document.getElementById('tijd');
+(function(){const nu=new Date(),opties=[];const dagen=['zo','ma','di','wo','do','vr','za'];
+ for(let d=0;d<7&&opties.length<60;d++){const dag=new Date(nu);dag.setDate(nu.getDate()+d);if(dag.getDay()===0)continue;
+  for(let m=8*60+30;m<=17*60+45;m+=15){const t=new Date(dag);t.setHours(0,m,0,0);if(t-nu<20*60000)continue;
+   const label=(d===0?'Vandaag':d===1?'Morgen':dagen[t.getDay()]+' '+t.getDate()+'-'+(t.getMonth()+1))+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+   opties.push(`<option value="${t.toISOString()}">${label}</option>`)}}
+ T.innerHTML=opties.join('')})();
+T.onchange=controleer;
+function dealTijd(){const t=new Date(T.value),wd=t.getDay(),m=t.getHours()*60+t.getMinutes();return wd>=1&&wd<=5&&m>=660&&m<=840}
+function controleer(){const p=document.getElementById('dealmelding'),k=document.getElementById('plaats');
+ const fout=mand.some(x=>x.deal)&&!dealTijd();p.hidden=!fout;
+ p.textContent=fout?'Studentendeals kun je alleen afhalen op maandag t/m vrijdag tussen 11:00 en 14:00. Kies een andere tijd of haal de deal uit je mandje.':'';
+ k.disabled=!mand.length||fout}
+document.getElementById('bestel').onsubmit=e=>{e.preventDefault();
+ const n=document.getElementById('naam'),t=document.getElementById('tel');
+ if(!n.value.trim()){n.focus();n.setCustomValidity('Vul je naam in');n.reportValidity();n.setCustomValidity('');return}
+ if(t.value.replace(/\D/g,'').length<10){t.focus();t.setCustomValidity('Vul een telefoonnummer van 10 cijfers in');t.reportValidity();t.setCustomValidity('');return}
+ const tijd=T.options[T.selectedIndex].text;
+ L.innerHTML=`<div class="klaar"><h3>Bedankt, ${n.value.trim().split(' ')[0]}!</h3><p>Je bestelling van ${eur(totaal())} ligt <b>${tijd.toLowerCase()}</b> klaar op het Plein 17.</p><p style="font-size:14px;color:#6b5848">In deze schets wordt niets verstuurd of betaald.</p></div>`;
+ mand=[];localStorage.removeItem('bite-mand');document.querySelectorAll('[data-teller]').forEach(e=>e.textContent=0);document.querySelectorAll('[data-totaal]').forEach(e=>e.textContent=eur(0));document.getElementById('plaats').disabled=true};
+teken();
+</script>
+</body>
+</html>
